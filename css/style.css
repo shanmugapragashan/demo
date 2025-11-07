@@ -1,0 +1,230 @@
+/* style.css
+   Blue-themed, elegant serif portfolio shared across pages.
+   Written to be clear, modular, and easily extensible.
+*/
+
+/* ========== Variables & Base ========== */
+:root{
+  --max-width: 1100px;
+  --accent: #0b78d1; /* primary blue accent */
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --text: #0f1724;
+  --radius: 12px;
+}
+
+/* Reset / sensible defaults */
+*{box-sizing: border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  font-size:16px;
+}
+
+/* Typography */
+.display{
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size:clamp(1.6rem, 3.5vw, 2.6rem);
+  line-height:1.05;
+  margin:0 0 0.5rem 0;
+  font-weight:700;
+  color:var(--text);
+  letter-spacing: -0.02em;
+}
+
+.lead{
+  font-size:1.05rem;
+  color:var(--muted);
+  margin:0 0 1rem 0;
+}
+
+/* Utility container */
+.container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:1.25rem;
+}
+
+/* ========== Header ========== */
+.site-header{
+  border-bottom:1px solid rgba(15,23,36,0.04);
+  background: linear-gradient(180deg, rgba(11,120,209,0.02), rgba(255,255,255,0));
+  position:sticky;
+  top:0;
+  z-index:40;
+  backdrop-filter: blur(4px);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.brand{
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size:1.1rem;
+  text-decoration:none;
+  color:var(--text);
+  padding:0.35rem 0.5rem;
+}
+.main-nav .nav-link{
+  margin-left:1rem;
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+  transition: color .2s ease, transform .15s ease;
+}
+.main-nav .nav-link:hover,
+.main-nav .nav-link:focus{
+  color:var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ========== Hero ========== */
+.hero{
+  display:flex;
+  gap:2rem;
+  align-items:center;
+  padding:3rem 0;
+}
+.hero-text{flex:1}
+.hero-image{width:260px; flex:0 0 260px; display:flex; justify-content:center; align-items:center;}
+.headshot-placeholder,
+.headshot{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  object-fit:cover;
+  background:linear-gradient(135deg, rgba(11,120,209,0.08), rgba(11,120,209,0.02));
+  border:6px solid rgba(11,120,209,0.06);
+  display:block;
+}
+
+/* CTA */
+.cta{
+  display:inline-block;
+  padding:0.55rem 0.9rem;
+  border-radius:10px;
+  text-decoration:none;
+  color:white;
+  background:var(--accent);
+  box-shadow: 0 6px 20px rgba(11,120,209,0.12);
+  font-weight:600;
+}
+
+/* ========== Projects grid ========== */
+.section-title{
+  margin:0 0 1rem 0;
+  font-family:'Playfair Display', Georgia, serif;
+  font-size:1.4rem;
+}
+.section-sub{color:var(--muted); margin-bottom:1rem}
+
+/* Grid */
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:1.25rem;
+}
+
+/* Tile */
+.project-tile{
+  background:linear-gradient(180deg, rgba(11,120,209,0.02), rgba(255,255,255,0));
+  border:1px solid rgba(15,23,36,0.04);
+  padding:1rem;
+  border-radius:var(--radius);
+  display:flex;
+  gap:1rem;
+  align-items:center;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.project-tile:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(11,120,209,0.08);
+}
+.tile-media{
+  width:78px;
+  height:78px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:var(--accent);
+  background:linear-gradient(135deg, rgba(11,120,209,0.03), rgba(11,120,209,0.01));
+  border:1px dashed rgba(11,120,209,0.08);
+  flex-shrink:0;
+}
+.tile-title{margin:0; font-weight:700; font-size:1.05rem}
+.tile-desc{margin:0.35rem 0; color:var(--muted); font-size:0.95rem}
+.tile-links .link{color:var(--accent); text-decoration:none; font-weight:600}
+
+/* ========== About grid ========== */
+.about-grid{
+  display:grid;
+  grid-template-columns: 320px 1fr;
+  gap:2rem;
+  align-items:start;
+  padding:2rem 0;
+}
+.photo-card{display:flex; align-items:center; justify-content:center;}
+.skills-list{list-style:disc; padding-left:1.1rem}
+
+/* ========== Contact ========== */
+.contact-form{
+  max-width:640px;
+  display:grid;
+  gap:0.75rem;
+}
+.contact-form input,
+.contact-form textarea{
+  padding:0.65rem;
+  border-radius:8px;
+  border:1px solid rgba(15,23,36,0.08);
+  font-size:1rem;
+}
+.btn{
+  background:var(--accent);
+  color:white;
+  padding:0.65rem 0.9rem;
+  border-radius:10px;
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* ========== Footer ========== */
+.site-footer{
+  border-top:1px solid rgba(15,23,36,0.04);
+  padding:1.25rem 0;
+  margin-top:3rem;
+}
+.footer-inner{display:flex; align-items:center; justify-content:space-between; gap:1rem}
+.footer-nav a{margin-left:1rem; text-decoration:none; color:var(--muted)}
+
+/* ========== Responsiveness ========== */
+/* Mobile-first adjustments */
+@media (max-width: 860px){
+  .project-grid{grid-template-columns: 1fr;}
+  .about-grid{grid-template-columns: 1fr; text-align:left}
+  .hero{flex-direction:column-reverse; align-items:flex-start}
+  .hero-image{width:100%}
+  .headshot-placeholder, .headshot{width:180px;height:180px}
+}
+
+/* Small devices */
+@media (min-width: 861px) and (max-width: 1200px){
+  .project-grid{grid-template-columns:repeat(2,1fr)}
+  .container{padding:1rem}
+}
+
+/* Large screens */
+@media (min-width: 1201px){
+  .container{padding:2rem}
+}
